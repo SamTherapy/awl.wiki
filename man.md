@@ -1,3 +1,6 @@
+This is potentially out of date (not updated automatically), check [here](https://git.froth.zone/sam/awl/src/branch/master/doc/awl.1.md) for the most up-to-date version
+
+---
 awl(1)
 
 # NAME
