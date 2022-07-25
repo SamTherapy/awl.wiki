@@ -1,6 +1,3 @@
-This is potentially out of date (not updated automatically), check [here](https://git.froth.zone/sam/awl/src/branch/master/doc/awl.1.md) for the most up-to-date version
-
----
 awl(1)
 
 # NAME
@@ -18,7 +15,7 @@ _type_ is the DNS resource type (*example: AAAA*)
 
 *awl*  (*a*wls *w*ant *l*icorice) is a simple tool designed to make DNS queries,
 much like the venerable _dig_(1). An awl is a tool used to make small holes,
-typically used in tannery (leatherworking).
+typically used in leatherworking.
 
 *awl* is designed to be a more "modern" version of _drill_(1)  by including 
 some more recent RFCs and output options. *awl* is still heavily 

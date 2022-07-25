@@ -1,4 +1,2 @@
-### Sidebar
-
-[Installing awl](./Install) \
-[Manpage](./Man)
+[Manpage](./awl.1.md)
+[Feature List](./Supported.md)
