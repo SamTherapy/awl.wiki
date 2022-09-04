@@ -37,9 +37,9 @@ Flags and `-flags` taken from the
 | `+[no]authority`  | Yes, 0.2.0 and newer                |
 | `+[no]badcookie`  | No                                  |
 | `+[no]besteffort` | No                                  |
-| `+bufsize`        | Yes,                                |
+| `+bufsize`        | Yes, 0.3.0 and newer                |
 | `+[no]cdflag`     | Yes, 0.2.0 and newer                |
-| `+[no]class`      | No                                  |
+| `+[no]class`      | Yes                                 |
 | `+[no]cmd`        | No                                  |
 | `+[no]comments`   | Yes,                                |
 | `+[no]cookie`     | Yes,                                |
@@ -48,34 +48,35 @@ Flags and `-flags` taken from the
 | `+[no]dnssec`     | Yes, 0.2.0 and newer                |
 | `+[no]domain`     | No                                  |
 | `+[no]edns`       | Yes, setting versions as well       |
-| `+ednsflags`      | Yes                                 |
+| `+ednsflags`      | Yes, 0.3.0 and newer                |
 | `+[no]expire`     | Yes, not displayed                  |
 | `+[no]fail`       | No, will not query more on SERVFAIL |
-| `+[no]idnout`     | Somewhat, only JSON/XML/YAML        |
+| `+[no]idnin`      | Yes, automatically (no flag set)    |
+| `+[no]idnout`     | Yes                                 |
 | `+[no]ignore`     | Yes, 0.2.0 and newer                |
-| `+[no]keepopen`   | Yes,                                |
+| `+[no]keepopen`   | Yes, 0.3.0 and newer                |
 | `+[no]multiline`  | No                                  |
 | `+ndots`          | No                                  |
-| `+[no]nsid`       | Yes,                                |
+| `+[no]nsid`       | Yes, 0.3.0 and newer                |
 | `+[no]nssearch`   | No                                  |
 | `+[no]onesoa`     | No                                  |
 | `+[no]opcode`     | No                                  |
-| `+[no]qr`         | Yes,                                |
+| `+[no]qr`         | Yes, 0.3.0 and newer                |
 | `+[no]question`   | Yes, 0.2.0 and newer                |
 | `+[no]rdflag`     | Yes, 0.2.0 and newer                |
 | `+[no]recurse`    | Yes, 0.2.0 and newer                |
-| `+[no]retry`      | Yes, 0.2.0 and newer                |
+| `+retry`      | Yes, 0.2.0 and newer                |
 | `+[no]rrcomments` | No                                  |
 | `+[no]search`     | No                                  |
 | `+[no]short`      | Yes, 0.2.0 and newer                |
 | `+[no]showsearch` | No                                  |
 | `+[no]split`      | No                                  |
 | `+[no]stats`      | Yes, 0.2.0 and newer                |
-| `+[no]subnet`     | Yes                                 |
+| `+[no]subnet`     | Yes, 0.3.0 and newer                |
 | `+[no]tcp`        | Yes, 0.2.0 and newer                |
 | `+timeout`        | Yes, 0.2.0 and newer                |
 | `+[no]trace`      | No                                  |
 | `+tries`          | Yes, 0.2.0 and newer                |
-| `+[no]ttlid`      | Somewhat, only JSON/XML/YAML        |
-| `+[no]ttlunits`   | Yes,                                |
+| `+[no]ttlid`      | Yes                                 |
+| `+[no]ttlunits`   | Yes                                 |
 | `+[no]vc`         | Yes, 0.2.0 and newer                |

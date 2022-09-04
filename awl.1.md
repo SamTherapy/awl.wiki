@@ -44,8 +44,10 @@ Anything in \[brackets\] is optional.
 > -   *2*: Log information **Default when specifying just** *-v*.
 >
 > -   *3*: Log information useful for debugging.
-
-Setting a value lower than 0 disables logging entirely.
+>
+> Setting a value lower than 0 disables logging entirely.
+>
+> By default, specifying just **-v** sets the verbosity to 2 (info).
 
 **-V**
 
@@ -93,7 +95,7 @@ Setting a value lower than 0 disables logging entirely.
 
 **--tcp**, **+tcp**, **+vc**
 
-> Use TCP for the query (see **RFC 7766**).
+> Use TCP for the query (see RFC 7766).
 
 **--dnscrypt**, **+dnscrypt**
 
@@ -101,7 +103,7 @@ Setting a value lower than 0 disables logging entirely.
 
 **-T**, **--tls**, **+tls**
 
-> Use DNS-over-TLS, implies *--tcp* (see **RFC 7858**)
+> Use DNS-over-TLS, implies **--tcp** (see RFC 7858)
 
 **--tls-host** *string*
 
@@ -114,11 +116,11 @@ Setting a value lower than 0 disables logging entirely.
 
 **-H**. **--https**, **+https**
 
-> Use DNS-over-HTTPS (see **RFC 8484**).
+> Use DNS-over-HTTPS (see RFC 8484).
 
 **-Q**. **--quic**, **+quic**
 
-> Use DNS-over-QUIC (see **RFC 9250**).
+> Use DNS-over-QUIC (see RFC 9250).
 
 **-x**, **--reverse**
 
@@ -136,41 +138,41 @@ Setting a value lower than 0 disables logging entirely.
 
 ## DNS Flags
 
-**--aa**=\[*false*\], **+\[no\]aaflag**
+**--aa**\[=*bool*\], **+\[no\]aaflag**
 
 > (Set, Unset) AA (Authoritative Answer) flag.
 
-**--ad**=\[*false*\], **+\[no\]adflag**
+**--ad**\[=*bool*\], **+\[no\]adflag**
 
 > (Set, Unset) AD (Authenticated Data) flag.
 
-**--tc**=\[*false*\], **+\[no\]tcflag**
+**--tc**\[=*bool*\], **+\[no\]tcflag**
 
 > (Set, Unset) TC (TrunCated) flag
 
-**-z**=\[*false*\], **+\[no\]zflag**
+**-z**\[=*bool*\], **+\[no\]zflag**
 
 > (Set, Unset) Z (Zero) flag.
 
-**--cd**=\[*false*\], **+\[no\]cdflag**
+**--cd**\[=*bool*\], **+\[no\]cdflag**
 
 > (Set, Unset) CD (Checking Disabled) flag.
 
-**--qr**=\[*false*\], **+\[no\]qrflag**
+**--qr**\[=*bool*\], **+\[no\]qrflag**
 
 > (Set, Unset) QR (QueRy) flag.
 
-**--rd**=\[*true*\], **+\[no\]rdflag**
+**--rd**\[=*bool*\], **+\[no\]rdflag**
 
 > (Set, Unset) RD (Recursion Desired) flag.
 
-**--ra**=\[*false*\], **+\[no\]raflag**
+**--ra**\[=*bool*\], **+\[no\]raflag**
 
 > (Set, Unset) RA (Recursion Available) flag.
 
 ## EDNS
 
-All of these options except disabling EDNS imply *+edns*.
+All of these options except disabling EDNS imply **+edns**.
 
 **--no-edns**, **+noedns**
 
@@ -209,9 +211,8 @@ All of these options except disabling EDNS imply *+edns*.
 
 **--subnet** *ip*\[*/prefix*\], **+\[no\]subnet**=*ip*\[*/prefix*\]
 
-> Send an EDNS Client Subnet option with the specified address.  
+> Send an EDNS Client Subnet option with the specified address.
 >
->   
 > Like **dig**(1), setting the IP to *0.0.0.0/0*, *::/0* or *0* will
 > signal the resolver to not use any client information when returning
 > the query.
@@ -260,6 +261,11 @@ All of these options except disabling EDNS imply *+edns*.
 
 > Print just the address of the answer.
 
+# EXIT STATUS
+
+The exit code is 0 when a query is successfully made and received. This
+includes SERVFAILs, NOTIMPL among others.
+
 # EXAMPLES
 
     awl grumbulon.xyz -j +cd
@@ -278,11 +284,23 @@ Query dns.google over TLS for the PTR record to the IP address 8.8.4.4
 
 # SEE ALSO
 
-**drill**(1), **dig**(1), the many DNS RFCs
-(https://www.statdns.com/rfc/)
+**drill**(1), **dig**(1)
+
+# STANDARDS
+
+RFC 1034,1035 (UDP), 7766 (TCP), 7858 (TLS), 8484 (HTTPS), 9230 (QUIC)
+
+Probably more, *https://www.statdns.com/rfc*
 
 # BUGS
 
-Likely numerous, report them either to
-https://git.froth.zone/sam/awl/issues or via email
-\~sammefishe/awl-dev@lists.sr.ht
+OPT records are only printed when using a standard output, not
+JSON/XML/YAML.
+
+Some features only work when outputting to JSON/XML/YAML.
+
+Full parity with **dig**(1) is not complete.
+
+Likely numerous more, report them either to the tracker
+*https://git.froth.zone/sam/awl/issues* or via email
+*\~sammefishe/awl-dev@lists.sr.ht*

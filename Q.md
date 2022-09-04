@@ -11,8 +11,8 @@
 | `-t`            | Yes, 0.2.0 and newer                                             |
 | `-x`            | Yes, 0.2.0 and newer                                             |
 | `-d`            | Yes, as -D, 0.2.0 and newer                                      |
-| `-n`            | Yes                                                              |
-| `--subnet`      | Yes, as `+subnet`                                                |
+| `-n`            | Yes, 0.3.0 and newer                                             |
+| `--subnet`      | Yes, as `+subnet`, 0.3.0 and newer                               |
 | `-c`            | No, use `-t` CH instead                                          |
 | `-p`            | No                                                               |
 | `--timeout`     | Yes, 0.2.0 and newer                                             |

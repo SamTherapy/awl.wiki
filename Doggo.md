@@ -4,13 +4,13 @@
 
 ### Query Options
 
-| Option               | Supported?                                |
-| -------------------- | ----------------------------------------- |
-| `-q`, `--query`      | Yes, 0.2.0 and newer                      |
-| `-t`, `--type`       | Yes, as `--q`, `--qType`, 0.2.0 and newer |
-| `-n`, `--nameserver` | No                                        |
-| `-c`, `--class`      | Yes, 0.2.0 and newer                      |
-| `-x`, `--reverse`    | Yes, 0.2.0 and newer                      |
+| Option               | Supported?                               |
+| -------------------- | ---------------------------------------- |
+| `-q`, `--query`      | Yes, 0.2.0 and newer                     |
+| `-t`, `--type`       | Yes, as `-t`, `--qType`, 0.2.0 and newer |
+| `-n`, `--nameserver` | No                                       |
+| `-c`, `--class`      | Yes, 0.2.0 and newer                     |
+| `-x`, `--reverse`    | Yes, 0.2.0 and newer                     |
 
 ### Resolver Options
 
@@ -20,15 +20,15 @@
 | `--ndots`                      | No                   |
 | `--search`                     | No                   |
 | `--timeout`                    | Yes, 0.2.0 and newer |
-| `--tls-hostname`               | No                   |
-| `--skip-hostname-verification` | No                   |
+| `--tls-hostname`               | Yes, 0.3.0 and newer |
+| `--skip-hostname-verification` | Yes, 0.3.0 and newer |
 
 ### Output Options
 
-| Option        | Supported?                                 |
-| ------------- | ------------------------------------------ |
-| `-J`, `-json` | Yes, `-j`,instead of `-J`, 0.2.0 and newer |
-| `--short`     | Yes, 0.2.0 and newer                       |
-| `--color`     | NO                                         |
-| `--debug`     | No, use `-v` for verbosity instead         |
-| `--time`      | No                                         |
+| Option        | Supported?                         |
+| ------------- | ---------------------------------- |
+| `-J`, `-json` | Yes, `-j`,instead, 0.2.0 and newer |
+| `--short`     | Yes, 0.2.0 and newer               |
+| `--color`     | NO                                 |
+| `--debug`     | No, use `-v` for verbosity instead |
+| `--time`      | No                                 |
