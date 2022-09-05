@@ -297,9 +297,9 @@ Probably more, *https://www.statdns.com/rfc*
 OPT records are only printed when using a standard output, not
 JSON/XML/YAML.
 
-Some features only work when outputting to JSON/XML/YAML.
-
 Full parity with **dig**(1) is not complete.
+
+This man page is probably not complete.
 
 Likely numerous more, report them either to the tracker
 *https://git.froth.zone/sam/awl/issues* or via email
