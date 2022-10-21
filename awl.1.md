@@ -4,11 +4,11 @@ awl - DNS lookup tool
 
 # SYNOPSIS
 
-**awl** \[ _OPTIONS_ \] _name_ \[ _@server_ \] \[ _type_ \], where
+**awl** \[ *OPTIONS* \] *name* \[ *@server* \] \[ *type* \], where
 
-_name_ is the query to make (example: froth.zone)  
-_@server_ is the server to query (example: dns.froth.zone)  
-_type_ is the DNS resource type (example: AAAA)
+*name* is the query to make (example: froth.zone)  
+*@server* is the server to query (example: dns.froth.zone)  
+*type* is the DNS resource type (example: AAAA)
 
 # DESCRIPTION
 
@@ -19,31 +19,32 @@ used to make small holes, typically used in leatherworking.
 **awl** is designed to be a more "modern" version of **drill**(1) by
 including some more recent RFCs and output options.
 
-When no arguments are given, **awl** will perform an _NS_ query on the
-root ('_._').
+When no arguments are given, **awl** will perform an *NS* query on the
+root ('*.*').
 
 When a nameserver is not given, **awl** will query a random system
-nameserver. If one cannot be found, **awl** will query localhost.
+nameserver. If one cannot be found, **awl** will query the localhost.
 
 # OPTIONS
 
-Anything in \[brackets\] is optional.
+Anything in \[brackets\] is optional. Many options are inherited from
+**dig**(1).
 
-**-D**, **--dnssec**, **+dnssec**
+**-D**, **--dnssec**, **+dnssec**, **+do**
 
 > Enable DNSSEC. This needs to be manually enabled.
 
-**-v**\[=_int_\]
+**-v**\[=*int*\]
 
 > Set verbosity Accepted values are as follows:
 >
-> - _0_: Only log errors.
+> -   *0*: Only log errors.
 >
-> - _1_: Log warnings. **This is the default.**
+> -   *1*: Log warnings. **This is the default.**
 >
-> - _2_: Log information **Default when specifying just** _-v_.
+> -   *2*: Log information **Default when specifying just** *-v*.
 >
-> - _3_: Log information useful for debugging.
+> -   *3*: Log information useful for debugging.
 >
 > Setting a value lower than 0 disables logging entirely.
 >
@@ -71,21 +72,21 @@ Anything in \[brackets\] is optional.
 
 > Sets the port to query. Default ports listed below.
 >
-> - _53_ for **UDP** and **TCP**
+> -   *53* for **UDP** and **TCP**
 >
-> - _853_ for **TLS** and **QUIC**
+> -   *853* for **TLS** and **QUIC**
 >
-> - _443_ for **HTTPS**
+> -   *443* for **HTTPS**
 
-**-q**, **--query** _domain_
+**-q**, **--query** *domain*
 
 > Domain to query (eg. example.com)
 
-**-c**, **--class** _class_
+**-c**, **--class** *class*
 
 > DNS class to query (eg. IN, CH) The default is IN.
 
-**-t**, **--qType** _type_
+**-t**, **--qType** *type*
 
 > DNS type to query (eg. A, AAAA, NS) The default is A.
 
@@ -97,19 +98,19 @@ Anything in \[brackets\] is optional.
 
 > \[Do not\] ignore BADCOOKIE responses
 
-**--tcp**, **+tcp**, **+vc**
+**--tcp**, **+\[no\]tcp**, **+\[no\]vc**
 
 > Use TCP for the query (see RFC 7766).
 
-**--dnscrypt**, **+dnscrypt**
+**--dnscrypt**, **+\[no\]dnscrypt**
 
 > Use DNSCrypt.
 
-**-T**, **--tls**, **+tls**
+**-T**, **--tls**, **+\[no\]tls**
 
 > Use DNS-over-TLS, implies **--tcp** (see RFC 7858)
 
-**--tls-host** _string_
+**--tls-host** *string*
 
 > Set hostname to use for TLS certificate validation. Default is the
 > name of the domain when querying over TLS, and empty for IPs.
@@ -118,11 +119,11 @@ Anything in \[brackets\] is optional.
 
 > Ignore TLS validation when performing a DNS query.
 
-**-H**. **--https**, **+https**
+**-H**. **--https**, **+\[no\]https**
 
 > Use DNS-over-HTTPS (see RFC 8484).
 
-**-Q**. **--quic**, **+quic**
+**-Q**. **--quic**, **+\[no\]quic**
 
 > Use DNS-over-QUIC (see RFC 9250).
 
@@ -131,46 +132,46 @@ Anything in \[brackets\] is optional.
 > Do a reverse lookup. Sets default **type** to PTR. **awl**
 > automatically makes an IP or phone number canonical.
 
-**--timeout** _seconds_, **+timeout**=_seconds_
+**--timeout** *seconds*, **+timeout**=*seconds*
 
 > Set the timeout period. Floating point numbers are accepted. 0.5
 > seconds is the minimum.
 
-**--retries** _int_, **+tries**=_int_, **+retry**=_int_
+**--retries** *int*, **+tries**=*int*, **+retry**=*int*
 
 > Set the number of retries. Retry is one more than tries, dig style.
 
 ## DNS Flags
 
-**--aa**\[=_bool_\], **+\[no\]aaflag**
+**--aa**\[=*bool*\], **+\[no\]aaflag**
 
 > (Set, Unset) AA (Authoritative Answer) flag.
 
-**--ad**\[=_bool_\], **+\[no\]adflag**
+**--ad**\[=*bool*\], **+\[no\]adflag**
 
 > (Set, Unset) AD (Authenticated Data) flag.
 
-**--tc**\[=_bool_\], **+\[no\]tcflag**
+**--tc**\[=*bool*\], **+\[no\]tcflag**
 
 > (Set, Unset) TC (TrunCated) flag
 
-**-z**\[=_bool_\], **+\[no\]zflag**
+**-z**\[=*bool*\], **+\[no\]zflag**
 
 > (Set, Unset) Z (Zero) flag.
 
-**--cd**\[=_bool_\], **+\[no\]cdflag**
+**--cd**\[=*bool*\], **+\[no\]cdflag**
 
 > (Set, Unset) CD (Checking Disabled) flag.
 
-**--qr**\[=_bool_\], **+\[no\]qrflag**
+**--qr**\[=*bool*\], **+\[no\]qrflag**
 
 > (Set, Unset) QR (QueRy) flag.
 
-**--rd**\[=_bool_\], **+\[no\]rdflag**
+**--rd**\[=*bool*\], **+\[no\]rdflag**
 
 > (Set, Unset) RD (Recursion Desired) flag.
 
-**--ra**\[=_bool_\], **+\[no\]raflag**
+**--ra**\[=*bool*\], **+\[no\]raflag**
 
 > (Set, Unset) RA (Recursion Available) flag.
 
@@ -182,7 +183,7 @@ All of these options except disabling EDNS imply **+edns**.
 
 > Disable EDNS.
 
-**--edns-ver**, **+edns**\[=_int_\]
+**--edns-ver**, **+edns**\[=*int*\]
 
 > Enable EDNS and set EDNS version. The maximum value is 255, and the
 > minimum (default) value is 0.
@@ -195,7 +196,7 @@ All of these options except disabling EDNS imply **+edns**.
 
 > Send an EDNS name server ID request.
 
-**--no-cookie**, **+\[no\]cookie**\[=_string_\]
+**--no-cookie**, **+\[no\]cookie**\[=*string*\]
 
 > Send an EDNS cookie. This is enabled by default with a random string.
 
@@ -203,21 +204,21 @@ All of these options except disabling EDNS imply **+edns**.
 
 > Send an EDNS keep-alive. This does nothing unless using TCP.
 
-**--buffer-size** _int_, **+bufize**=_int_
+**--buffer-size** *int*, **+bufize**=*int*
 
 > Set the UDP message buffer size, using EDNS. Max is 65535, minimum is
 > zero. The default value is 1232.
 
-**--zflag** _int_, **+ednsflags**=_int_
+**--zflag** *int*, **+ednsflags**=*int*
 
 > Set the must-be-zero EDNS flags. Decimal, hexadecimal and octal are
 > supported. Trying to set DO will be ignored.
 
-**--subnet** _ip_\[_/prefix_\], **+\[no\]subnet**=_ip_\[_/prefix_\]
+**--subnet** *ip*\[*/prefix*\], **+\[no\]subnet**=*ip*\[*/prefix*\]
 
 > Send an EDNS Client Subnet option with the specified address.
 >
-> Like **dig**(1), setting the IP to _0.0.0.0/0_, _::/0_ or _0_ will
+> Like **dig**(1), setting the IP to *0.0.0.0/0*, *::/0* or *0* will
 > signal the resolver to not use any client information when returning
 > the query.
 
@@ -249,19 +250,19 @@ All of these options except disabling EDNS imply **+edns**.
 
 ## Output Formats
 
-**-j**, **--json**, **+json**
+**-j**, **--json**, **+\[no\]json**
 
 > Print the query results as JSON.
 
-**-X**, **--xml**, **+xml**
+**-X**, **--xml**, **+\[no\]xml**
 
 > Print the query results as XML.
 
-**-y**, **--yaml**, **+yaml**
+**-y**, **--yaml**, **+\[no\]yaml**
 
 > Print the query results as YAML.
 
-**-s**, **--short**, **+short**
+**-s**, **--short**, **+\[no\]short**
 
 > Print just the address of the answer.
 
@@ -298,13 +299,10 @@ Probably more, *https://www.statdns.com/rfc*
 
 # BUGS
 
-OPT records are only printed when using a standard output, not
-JSON/XML/YAML.
-
 Full parity with **dig**(1) is not complete.
 
 This man page is probably not complete.
 
 Likely numerous more, report them either to the tracker
 *https://git.froth.zone/sam/awl/issues* or via email
-_\~sammefishe/awl-dev@lists.sr.ht_
+*\~sammefishe/awl-dev@lists.sr.ht*
